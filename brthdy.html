@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Anandhu</title>
+
+<style>
+body{
+text-align:center;
+font-family:Arial;
+background:linear-gradient(135deg,#ff758c,#ff7eb3);
+color:white;
+padding-top:40px;
+}
+
+h1{
+font-size:38px;
+}
+
+#cake{
+font-size:90px;
+margin:20px;
+}
+
+.candle{
+font-size:40px;
+margin:4px;
+}
+
+.off{
+opacity:0.2;
+}
+
+#surprise{
+display:none;
+margin-top:30px;
+}
+
+img{
+width:260px;
+border-radius:15px;
+box-shadow:0 10px 20px rgba(0,0,0,0.4);
+}
+
+.message{
+font-size:22px;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎂 Happy Birthday Anandhu 🎂</h1>
+<p>Blow the candles 💨</p>
+
+<div id="cake">🎂</div>
+<div id="candles"></div>
+
+<div id="surprise">
+<img src="YOUR_PHOTO_LINK_HERE">
+<div class="message">
+🎉 Happy 16th Birthday Anandhu! 🎉 <br>
+May your life be filled with happiness and success.
+</div>
+</div>
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=birthday-12620.mp3">
+</audio>
+
+<script>
+let candleBox=document.getElementById("candles");
+
+for(let i=0;i<16;i++){
+let c=document.createElement("span");
+c.className="candle";
+c.textContent="🕯️";
+candleBox.appendChild(c);
+}
+
+navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+const ctx=new AudioContext();
+const mic=ctx.createMediaStreamSource(stream);
+const analyser=ctx.createAnalyser();
+mic.connect(analyser);
+
+const data=new Uint8Array(analyser.frequencyBinCount);
+
+function detect(){
+analyser.getByteFrequencyData(data);
+let volume=data.reduce((a,b)=>a+b)/data.length;
+
+if(volume>55){
+document.querySelectorAll(".candle").forEach(c=>c.classList.add("off"));
+document.getElementById("surprise").style.display="block";
+}
+
+requestAnimationFrame(detect);
+}
+
+detect();
+});
+</script>
+
+</body>
+</html>
